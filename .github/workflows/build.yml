@@ -13,7 +13,7 @@ permissions:
 jobs:
   build:
     name: Build (Apple Silicon)
-    runs-on: macos-15   # arm64 (M-series) runner
+    runs-on: macos-latest   # Apple Silicon (arm64) runner
     steps:
       - uses: actions/checkout@v4
 
