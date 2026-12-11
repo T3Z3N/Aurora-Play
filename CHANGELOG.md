@@ -2,6 +2,14 @@
 
 All notable changes to Aurora Play are listed here.
 
+## [Unreleased]
+
+- YouTube: search YouTube inside the app (File → Search YouTube…, ⌘Y) and play or queue results
+- YouTube: open video, Shorts and playlist links (File → Open YouTube Link…, ⇧⌘Y)
+- yt-dlp and the Deno JavaScript runtime are now bundled, so YouTube works without Homebrew
+- Settings: maximum YouTube quality, optional sign-in with your browser's YouTube login, and Update YouTube Support
+- Fix: settings now apply on the very first launch
+
 ## [0.1.0] - 2026-12-11
 
 First public version.

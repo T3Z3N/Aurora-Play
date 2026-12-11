@@ -35,6 +35,15 @@ It's free forever: no ads, no tracking, no accounts, and the full source code is
 - Go to an exact time; jump to 10%–90% with number keys
 - Resumes each file where you left off
 
+**YouTube and web video**
+- Search YouTube inside the app (⌘Y) and play or queue results, or paste any YouTube video, Shorts or playlist link
+- Works out of the box: [yt-dlp](https://github.com/yt-dlp/yt-dlp) and the [Deno](https://deno.com) runtime it needs are bundled
+- No YouTube ads, because the video is streamed directly
+- Choose the maximum quality (up to 4K, or audio only)
+- Optional sign-in using your Safari, Chrome, Brave, Firefox, Edge or Arc login for age-restricted, members-only and private videos (off by default)
+- **Settings → Update YouTube Support** fetches the latest yt-dlp when YouTube changes something
+- Also plays videos from the [many other sites yt-dlp supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
+
 **Playlists**
 - Open files, whole folders, or M3U/PLS playlists
 - Drag and drop onto the player (hold Option to add instead of replace)
@@ -107,6 +116,7 @@ The [full install guide](docs/INSTALL.md) covers checksums, updating, uninstalli
 | T / I | Show time / statistics |
 | 0–9 | Jump to 0%–90% |
 | ⌘O / ⌘U / ⌘L / ⌘E / ⌘I | Open file / open stream / playlist / effects / media info |
+| ⌘Y / ⇧⌘Y | Search YouTube / open a YouTube link |
 
 The full list is under **Help → Keyboard Shortcuts**.
 
@@ -140,7 +150,7 @@ scripts/              build, icon, library bundling and DMG scripts
 ## Roadmap
 
 - [x] Core player with the features above
-- [ ] Phase 2: YouTube browsing and sign-in inside the app
+- [x] YouTube search and playback, optional browser sign-in
 - [ ] Picture in Picture
 - [ ] Subtitle downloads (OpenSubtitles)
 - [ ] Localization
