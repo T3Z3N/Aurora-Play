@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 enum AppInfo {
     static let name = "Aurora Play"
-    static let repoURL = URL(string: "https://github.com/T3Z3N/aurora-play")!
+    static let repoURL = URL(string: "https://github.com/T3Z3N/Aurora-Play")!
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
     }

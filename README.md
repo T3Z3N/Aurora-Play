@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/T3Z3N/aurora-play/releases/latest"><b>⬇️ Download the latest DMG</b></a>
+  <a href="https://github.com/T3Z3N/Aurora-Play/releases/latest"><b>⬇️ Download the latest DMG</b></a>
   ·
   <a href="#install">Install</a>
   ·
@@ -70,18 +70,20 @@ It's free forever: no ads, no tracking, no accounts, and the full source code is
 
 ## Install
 
-1. Download `AuroraPlay-x.y.z-arm64.dmg` from the [latest release](https://github.com/T3Z3N/aurora-play/releases/latest).
+1. Download `AuroraPlay-x.y.z-arm64.dmg` from the [latest release](https://github.com/T3Z3N/Aurora-Play/releases/latest) (under **Assets**).
 2. Open the DMG and drag **Aurora Play** onto **Applications**.
-3. The first time, macOS may say it can't verify the developer. Aurora Play is free and isn't notarized with a paid Apple Developer account, so do one of these once:
+3. Open Aurora Play. The first time, macOS may say it can't verify the developer, because the app is free and isn't notarized with a paid Apple Developer account. Allow it once in either of these ways:
    - Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, or
    - Run this in Terminal:
      ```sh
      xattr -dr com.apple.quarantine "/Applications/Aurora Play.app"
      ```
 
-**Requirements:** a Mac with Apple Silicon (M1 or later) and a recent macOS (the exact minimum is listed on each release). Intel Macs are not supported.
+**Requirements:** a Mac with Apple Silicon (M1 or later) and a recent macOS (the minimum version is listed on each release). Intel Macs are not supported.
 
 To make it your default player: right-click any video in Finder → **Get Info** → **Open with: Aurora Play** → **Change All…**
+
+The [full install guide](docs/INSTALL.md) covers checksums, updating, uninstalling and troubleshooting.
 
 ## Keyboard shortcuts
 
@@ -114,8 +116,8 @@ You need an Apple Silicon Mac with the Xcode command line tools and [Homebrew](h
 
 ```sh
 brew install mpv pkgconf
-git clone https://github.com/T3Z3N/aurora-play.git
-cd aurora-play
+git clone https://github.com/T3Z3N/Aurora-Play.git
+cd Aurora-Play
 
 swift run                     # run a development build
 ./scripts/build-app.sh        # build "build/Aurora Play.app" with libraries bundled
@@ -146,7 +148,7 @@ scripts/              build, icon, library bundling and DMG scripts
 
 ## Contributing
 
-Bug reports, feature requests and pull requests are welcome. Please open an [issue](https://github.com/T3Z3N/aurora-play/issues) first for large changes.
+Bug reports, feature requests and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, and open an [issue](https://github.com/T3Z3N/Aurora-Play/issues/new/choose) first for large changes. Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 ## License
 
