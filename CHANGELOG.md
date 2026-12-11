@@ -2,7 +2,7 @@
 
 All notable changes to Aurora Play are listed here.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-11
 
 - YouTube: search YouTube inside the app (File → Search YouTube…, ⌘Y) and play or queue results
 - YouTube: open video, Shorts and playlist links (File → Open YouTube Link…, ⇧⌘Y)
