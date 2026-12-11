@@ -9,9 +9,19 @@ BUILD_NUMBER="${BUILD_NUMBER:-1}"
 APP_NAME="Aurora Play"
 APP="build/$APP_NAME.app"
 
+BREW_PREFIX="$(brew --prefix 2>/dev/null || echo /opt/homebrew)"
+MPV_PREFIX="$(brew --prefix mpv 2>/dev/null || echo "$BREW_PREFIX")"
+export PKG_CONFIG_PATH="$MPV_PREFIX/lib/pkgconfig:$BREW_PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+echo "==> libmpv: $(pkg-config --modversion mpv 2>&1 || true) at $MPV_PREFIX"
+
+# Pass include/library paths explicitly so the build works even when SwiftPM's pkg-config lookup fails.
+SWIFT_FLAGS=(-c release --arch arm64
+  -Xcc "-I$MPV_PREFIX/include" -Xcc "-I$BREW_PREFIX/include"
+  -Xlinker "-L$MPV_PREFIX/lib" -Xlinker "-L$BREW_PREFIX/lib")
+
 echo "==> Compiling (arm64, release)"
-swift build -c release --arch arm64
-BIN_DIR="$(swift build -c release --arch arm64 --show-bin-path)"
+swift build "${SWIFT_FLAGS[@]}"
+BIN_DIR="$(swift build "${SWIFT_FLAGS[@]}" --show-bin-path)"
 
 echo "==> Assembling $APP"
 rm -rf "$APP"

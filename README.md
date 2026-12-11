@@ -119,7 +119,7 @@ brew install mpv pkgconf
 git clone https://github.com/T3Z3N/Aurora-Play.git
 cd Aurora-Play
 
-swift run                     # run a development build
+swift run -Xcc -I/opt/homebrew/include -Xlinker -L/opt/homebrew/lib   # development build
 ./scripts/build-app.sh        # build "build/Aurora Play.app" with libraries bundled
 ./scripts/make-dmg.sh         # package it into dist/AuroraPlay-<version>-arm64.dmg
 ```

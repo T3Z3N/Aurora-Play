@@ -17,7 +17,7 @@ Requirements: Apple Silicon Mac, Xcode or the Xcode command line tools, [Homebre
 brew install mpv pkgconf
 git clone https://github.com/T3Z3N/Aurora-Play.git
 cd Aurora-Play
-swift run AuroraPlay /path/to/video.mkv   # quick development run
+swift run -Xcc -I/opt/homebrew/include -Xlinker -L/opt/homebrew/lib AuroraPlay /path/to/video.mkv
 ```
 
 You can also open `Package.swift` in Xcode.
