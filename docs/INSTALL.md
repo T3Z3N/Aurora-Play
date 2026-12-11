@@ -49,10 +49,8 @@ Repeat for other file types you want it to open (e.g. `.avi`, `.mp3`, `.flac`).
 
 ## 5. Optional extras
 
-- **Web videos (YouTube and other sites):** install [yt-dlp](https://github.com/yt-dlp/yt-dlp) with Homebrew, then use **File → Open Network Stream** and paste the page URL.
-  ```sh
-  brew install yt-dlp
-  ```
+- **YouTube:** nothing to install. Press **⌘Y** (File → Search YouTube…) to search, or **⇧⌘Y** to paste a link. If videos stop playing after a YouTube change, open **Settings → Update YouTube Support**.
+- **YouTube sign-in (optional):** in **Settings → YouTube & Web Video**, choose the browser where you're logged in to YouTube. Aurora Play reuses that login and never sees your password. For Safari, give Aurora Play Full Disk Access in System Settings → Privacy & Security. For Chrome-based browsers, macOS asks once to allow access to the browser's keychain item.
 
 ## Updating
 
@@ -75,5 +73,6 @@ Download the new DMG and drag the app onto Applications again, choosing **Replac
 | "Apple could not verify…" / "developer cannot be verified" | Follow step 3. |
 | "You can't open the application because it is not supported on this type of Mac" | Your Mac has an Intel processor. Aurora Play needs Apple Silicon. |
 | A video plays with no picture or stutters | Turn off **Video → Hardware Decoding** and try again. |
-| Network stream won't open | Check the URL in a browser first. For web pages (YouTube etc.), install yt-dlp. |
+| Network stream won't open | Check the URL in a browser first. |
+| A YouTube video won't play ("Sign in to confirm you're not a bot", "format not available") | Open **Settings → Update YouTube Support**, then try again. If it still fails, set **Sign in with browser** to the browser where you're logged in to YouTube. |
 | Something else | [Open an issue](https://github.com/T3Z3N/Aurora-Play/issues/new/choose) with your macOS version, Mac model and the file type. |

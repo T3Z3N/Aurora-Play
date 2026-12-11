@@ -291,6 +291,10 @@ struct SettingsView: View {
     @AppStorage(Preferences.Key.pauseOnMinimize) private var pauseOnMinimize = false
     @AppStorage(Preferences.Key.resizeWindowToVideo) private var resizeWindow = true
     @AppStorage(Preferences.Key.screenshotFolder) private var screenshotFolder = ""
+    @AppStorage(Preferences.Key.youtubeMaxHeight) private var youtubeMaxHeight = 1080
+    @AppStorage(Preferences.Key.youtubeCookiesBrowser) private var youtubeBrowser = ""
+    @State private var updatingYouTube = false
+    @State private var youtubeStatus: String?
 
     var body: some View {
         Form {
@@ -311,6 +315,49 @@ struct SettingsView: View {
                 Text("Comma separated language codes, in order of preference.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+            Section("YouTube & Web Video") {
+                Picker("Maximum quality", selection: $youtubeMaxHeight) {
+                    Text("Best available").tag(0)
+                    Text("2160p (4K)").tag(2160)
+                    Text("1440p").tag(1440)
+                    Text("1080p").tag(1080)
+                    Text("720p").tag(720)
+                    Text("480p").tag(480)
+                    Text("Audio only").tag(-1)
+                }
+                .onChange(of: youtubeMaxHeight) { _, v in Player.shared.setYouTubeQuality(maxHeight: v) }
+                Picker("Sign in with browser", selection: $youtubeBrowser) {
+                    Text("Don't sign in").tag("")
+                    Text("Safari").tag("safari")
+                    Text("Chrome").tag("chrome")
+                    Text("Brave").tag("brave")
+                    Text("Firefox").tag("firefox")
+                    Text("Edge").tag("edge")
+                    Text("Arc").tag("arc")
+                }
+                .onChange(of: youtubeBrowser) { _, v in Player.shared.setYouTubeSignIn(browser: v) }
+                Text("Uses your existing YouTube login from that browser for age-restricted, members-only and private videos. "
+                     + "Your password is never seen. macOS may ask for permission (Safari needs Full Disk Access). "
+                     + "YouTube can flag accounts used this way, so leave it off unless you need it.")
+                    .font(.caption).foregroundStyle(.secondary)
+                HStack {
+                    Text(WebVideo.isAvailable ? "yt-dlp \(WebVideo.localVersion ?? WebVideo.bundledVersion ?? "installed")" : "yt-dlp not found")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    if updatingYouTube { ProgressView().controlSize(.small) }
+                    Button("Update YouTube Support") {
+                        updatingYouTube = true
+                        Task {
+                            youtubeStatus = await WebVideo.update()
+                            updatingYouTube = false
+                        }
+                    }
+                    .disabled(updatingYouTube)
+                }
+                if let youtubeStatus {
+                    Text(youtubeStatus).font(.caption).foregroundStyle(.secondary)
+                }
+            }
             Section("Screenshots") {
                 HStack {
                     Text(Preferences.screenshotFolder.path).lineLimit(1).truncationMode(.middle)
@@ -328,7 +375,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 480, height: 460)
+        .frame(width: 500, height: 640)
     }
 }
 
@@ -354,10 +401,11 @@ struct ShortcutsView: View {
 // MARK: - Panel helper
 
 final class PanelController: NSWindowController {
-    convenience init<V: View>(title: String, rootView: V, autosave: String, utility: Bool = true) {
-        let style: NSWindow.StyleMask = utility
+    convenience init<V: View>(title: String, rootView: V, autosave: String, utility: Bool = true, resizable: Bool = false) {
+        var style: NSWindow.StyleMask = utility
             ? [.titled, .closable, .resizable, .utilityWindow]
             : [.titled, .closable]
+        if resizable { style.insert(.resizable); style.insert(.miniaturizable) }
         let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 400, height: 400),
                             styleMask: style, backing: .buffered, defer: true)
         panel.title = title

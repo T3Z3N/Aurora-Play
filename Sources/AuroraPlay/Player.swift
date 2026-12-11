@@ -81,6 +81,8 @@ final class Player: ObservableObject {
     // MARK: Lifecycle
 
     private init() {
+        // Player.shared can be created before the app delegate registers defaults.
+        Preferences.registerDefaults()
         guard let handle = mpv_create() else {
             fatalError("Failed to create the playback engine")
         }
@@ -111,12 +113,14 @@ final class Player: ObservableObject {
         if !Preferences.subtitleLanguages.isEmpty { setOption("slang", Preferences.subtitleLanguages) }
         if !Preferences.audioLanguages.isEmpty { setOption("alang", Preferences.audioLanguages) }
 
-        // Online video sites (YouTube etc.) work when yt-dlp is installed.
-        for candidate in ["/opt/homebrew/bin/yt-dlp", "/usr/local/bin/yt-dlp"]
-        where FileManager.default.isExecutableFile(atPath: candidate) {
-            setOption("script-opts", "ytdl_hook-ytdl_path=\(candidate)")
-            break
+        // YouTube and other web video pages play through mpv's ytdl hook and yt-dlp
+        // (bundled in release builds, otherwise Homebrew's).
+        WebVideo.prepare()
+        if let ytdl = WebVideo.ytDlpPath {
+            setOption("script-opts", "ytdl_hook-ytdl_path=\(ytdl)")
         }
+        setOption("ytdl-format", WebVideo.formatString(maxHeight: Preferences.youtubeMaxHeight))
+        setOption("ytdl-raw-options", Player.ytdlRawOptions(browser: Preferences.youtubeCookiesBrowser))
 
         mpv_initialize(handle)
 
@@ -497,6 +501,16 @@ final class Player: ObservableObject {
     func toggleDeinterlace() { command(["cycle", "deinterlace"]) }
 
     func setHardwareDecoding(_ enabled: Bool) { setString("hwdec", enabled ? "auto-safe" : "no") }
+
+    // MARK: Web video
+
+    static func ytdlRawOptions(browser: String) -> String {
+        browser.isEmpty ? "" : "cookies-from-browser=\(browser)"
+    }
+
+    /// Applies to the next video that is opened.
+    func setYouTubeQuality(maxHeight: Int) { setString("ytdl-format", WebVideo.formatString(maxHeight: maxHeight)) }
+    func setYouTubeSignIn(browser: String) { setString("ytdl-raw-options", Player.ytdlRawOptions(browser: browser)) }
 
     // MARK: Audio filters
 

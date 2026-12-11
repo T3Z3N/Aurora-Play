@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     private lazy var effectsPanel = PanelController(title: "Audio & Video Effects", rootView: EffectsView(), autosave: "AuroraEffects")
     private lazy var infoPanel = PanelController(title: "Media Information", rootView: MediaInfoView(), autosave: "AuroraInfo")
     private lazy var settingsPanel = PanelController(title: "Aurora Play Settings", rootView: SettingsView(), autosave: "AuroraSettings", utility: false)
+    private lazy var youtubePanel = PanelController(title: "YouTube", rootView: YouTubeView(), autosave: "AuroraYouTube", utility: false, resizable: true)
     private lazy var shortcutsPanel = PanelController(title: "Keyboard Shortcuts", rootView: ShortcutsView(), autosave: "AuroraShortcuts")
 
     private let player = Player.shared
@@ -93,7 +94,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     @objc func openNetworkStream(_ sender: Any?) {
         let alert = NSAlert()
         alert.messageText = "Open Network Stream"
-        alert.informativeText = "Enter a URL: http(s), HLS (.m3u8), RTSP, RTMP, FTP, SMB, or a web video page (needs yt-dlp)."
+        alert.informativeText = "Enter a URL: http(s), HLS (.m3u8), RTSP, RTMP, FTP, SMB, or a YouTube or other web video page."
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 380, height: 24))
         field.placeholderString = "https://example.com/stream.m3u8"
         if let clip = NSPasteboard.general.string(forType: .string), clip.contains("://"), !clip.contains("\n") {
@@ -108,6 +109,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         guard !text.isEmpty, let url = URL(string: text) else { return }
         windowController.showWindow(nil)
         player.open([url])
+    }
+
+    @objc func showYouTube(_ sender: Any?) {
+        youtubePanel.showWindow(nil)
+        youtubePanel.window?.makeKeyAndOrderFront(nil)
+    }
+
+    @objc func openYouTubeLink(_ sender: Any?) {
+        let alert = NSAlert()
+        alert.messageText = "Open YouTube Link"
+        alert.informativeText = "Paste a YouTube video, Shorts or playlist link."
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 380, height: 24))
+        field.placeholderString = "https://www.youtube.com/watch?v=…"
+        if let clip = NSPasteboard.general.string(forType: .string)?.trimmingCharacters(in: .whitespacesAndNewlines),
+           clip.lowercased().contains("youtu"), !clip.contains("\n") {
+            field.stringValue = clip
+        }
+        alert.accessoryView = field
+        alert.addButton(withTitle: "Play")
+        alert.addButton(withTitle: "Cancel")
+        alert.window.initialFirstResponder = field
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        let text = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = YouTubeSearchModel.linkURL(from: text) else { NSSound.beep(); return }
+        YouTubeSearchModel.shared.play(url: url, append: false)
+        if !WebVideo.isAvailable { showYouTube(nil) }
     }
 
     @objc func addSubtitleFile(_ sender: Any?) {

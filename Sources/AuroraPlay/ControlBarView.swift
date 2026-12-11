@@ -190,7 +190,7 @@ struct IdleView: View {
                                    startPoint: .topLeading, endPoint: .bottomTrailing))
             Text("Drop a video, audio file or folder here")
                 .font(.title3.weight(.medium))
-            Text("or press ⌘O to open a file, ⌘U to open a network stream")
+            Text("or press ⌘O to open a file, ⌘U to open a stream, ⌘Y to search YouTube")
                 .font(.callout)
                 .foregroundStyle(.secondary)
             if let error = player.lastError {
