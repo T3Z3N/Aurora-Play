@@ -10,6 +10,7 @@ enum AppInfo {
     }
 }
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenuItemValidation {
     static private(set) weak var shared: AppDelegate?
 
